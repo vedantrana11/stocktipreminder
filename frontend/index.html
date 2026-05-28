@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Stock Tip Reminder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <div class="container">
+        <div class="glass-card">
+            <header>
+                <h1>Daily Stock Insights</h1>
+                <p>Get exclusive, data-driven stock tips delivered to your inbox every single day.</p>
+            </header>
+            
+            <form id="subscribe-form">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Enter your email address" required />
+                    <button type="submit" id="submit-btn">
+                        <span class="btn-text">Subscribe</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+                <div id="message" class="message hidden"></div>
+            </form>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <span class="icon">📈</span>
+                    <span>Curated Picks</span>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">⚡</span>
+                    <span>Actionable Data</span>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🔒</span>
+                    <span>Spam Free</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
