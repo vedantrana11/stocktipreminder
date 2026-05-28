@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loader = document.querySelector('.loader');
     const messageEl = document.getElementById('message');
 
-    // Replace with your API Gateway endpoint once deployed
+
     const API_ENDPOINT = 'https://2nl6dfaif2.execute-api.us-east-1.amazonaws.com/subscribe';
 
     form.addEventListener('submit', async (e) => {
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             const data = await response.json();
-            
+
             if (!response.ok) {
                 throw new Error(data.message || 'Subscription failed.');
             }

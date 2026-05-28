@@ -4,14 +4,14 @@ import os
 import uuid
 from datetime import datetime
 
-# Initialize DynamoDB client
+
 dynamodb = boto3.resource('dynamodb')
 table_name = os.environ.get('SUBSCRIBERS_TABLE', 'StockSubscribers')
 table = dynamodb.Table(table_name)
 
 def lambda_handler(event, context):
     try:
-        # Support both direct invocation and API Gateway proxy integration
+
         body = event.get('body')
         if body and isinstance(body, str):
             data = json.loads(body)
@@ -31,7 +31,7 @@ def lambda_handler(event, context):
                 'body': json.dumps({'message': 'Email is required'})
             }
             
-        # Store subscriber in DynamoDB
+
         subscriber_id = str(uuid.uuid4())
         timestamp = datetime.utcnow().isoformat()
         

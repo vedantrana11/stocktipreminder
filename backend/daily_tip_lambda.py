@@ -3,11 +3,11 @@ import boto3
 import os
 import random
 
-# Initialize SNS client
+
 sns = boto3.client('sns')
 sns_topic_arn = os.environ.get('SNS_TOPIC_ARN')
 
-# Sample dummy data for stock tips
+
 STOCK_TIPS = [
     {"symbol": "AAPL", "action": "BUY", "reason": "Strong earnings expected in upcoming quarter and new product lineup."},
     {"symbol": "MSFT", "action": "HOLD", "reason": "Cloud growth remains steady, but valuation is currently high."},
@@ -18,13 +18,13 @@ STOCK_TIPS = [
 
 def lambda_handler(event, context):
     try:
-        # 1. Fetch the daily tip (random for now, replace with API later)
+
         tip = random.choice(STOCK_TIPS)
         
         message = f"Daily Stock Insight:\n\nSymbol: {tip['symbol']}\nRecommendation: {tip['action']}\n\nAnalysis: {tip['reason']}\n\nRemember to do your own research before trading!"
         subject = f"Stock Tip: {tip['symbol']} - {tip['action']}"
         
-        # 2. Publish to SNS topic
+
         if sns_topic_arn:
             response = sns.publish(
                 TopicArn=sns_topic_arn,
